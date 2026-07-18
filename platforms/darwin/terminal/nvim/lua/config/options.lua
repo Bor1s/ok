@@ -17,3 +17,5 @@ vim.cmd([[
 vim.cmd([[
   set diffopt+=vertical
 ]])
+
+vim.o.background = "dark"

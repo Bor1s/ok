@@ -248,8 +248,9 @@ load_plugins {
 // 
 // theme "tokyo-night-dark"
 // theme "kanagawa"
-// theme "pencil-light"
-theme "tokyo-night-storm"
+// theme "everforest-dark"
+// theme "tokyo-night-light"
+theme "nord"
  
 // Choose the base input mode of zellij.
 // Default: normal

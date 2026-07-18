@@ -1,12 +1,16 @@
 return {
-  -- Configure LazyVim to load gruvbox
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      -- colorscheme = "kanagawa-wave",
-      -- colorscheme = "nordic",
-      -- colorscheme = "melange",
-      colorscheme = "tokyonight-moon",
-    },
-  },
+	{
+		"AlexvZyl/nordic.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("nordic").load()
+		end,
+	},
+	{
+		"LazyVim/LazyVim",
+		opts = {
+			colorscheme = "nordic",
+		},
+	},
 }
