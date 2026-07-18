@@ -19,6 +19,25 @@ check_and_install() {
   fi
 }
 
+install_remote_script() {
+  local shell=$1
+  local url=$2
+  local installer
+
+  installer=$(mktemp)
+  if ! curl -fsSL "$url" -o "$installer" >>"$LOG_FILE" 2>&1; then
+    rm -f "$installer"
+    return 1
+  fi
+
+  if ! "$shell" "$installer" >>"$LOG_FILE" 2>&1; then
+    rm -f "$installer"
+    return 1
+  fi
+
+  rm -f "$installer"
+}
+
 install_fonts() {
   sudo apt-get install -y fonts-cascadia-code >>"$LOG_FILE" 2>&1
   echo "Cascadia Code font...OK"
@@ -42,7 +61,7 @@ check_and_install_ghostty() {
     echo "ghostty is already installed ... OK"
   else
     echo "Installing ghostty..."
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)" >>"$LOG_FILE" 2>&1
+    install_remote_script bash "https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/1.3.1-0-ppa2/install.sh"
     echo "ghostty ... OK"
   fi
 }
@@ -108,9 +127,9 @@ check_and_install "starship" "sudo apt-get install -y starship"
 check_and_install "fzf" "sudo apt-get install -y fzf"
 check_and_install "nvim" "sudo apt-get install -y neovim"
 check_and_install "ngrok" "curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo \"deb https://ngrok-agent.s3.amazonaws.com buster main\" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt-get update && sudo apt-get install -y ngrok"
-check_and_install "bun" "curl -fsSL https://bun.sh/install | bash"
-check_and_install "herdr" "curl -fsSL https://herdr.dev/install.sh | sh"
-check_and_install "opencode" "curl -fsSL https://opencode.ai/install | bash"
+check_and_install "bun" "install_remote_script bash https://bun.sh/install"
+check_and_install "herdr" "install_remote_script sh https://herdr.dev/install.sh"
+check_and_install "opencode" "install_remote_script bash https://opencode.ai/install"
 check_and_install_oh_my_zsh
 check_and_install_rust
 
