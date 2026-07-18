@@ -122,8 +122,8 @@ eval "$(starship init zsh)"
 # }
 eval "$(mise activate zsh)"
 
-# User-local binaries, including OpenCode's installer.
-export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
+# User-local binaries.
+export PATH="$HOME/.local/bin:$PATH"
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

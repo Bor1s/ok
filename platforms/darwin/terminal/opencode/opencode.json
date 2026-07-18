@@ -15,7 +15,7 @@
         "ENABLE_CANVAS_SYNC=true",
         "ghcr.io/yctimlin/mcp_excalidraw:latest"
       ],
-      "enabled": true
+      "enabled": false
     },
     "github": {
       "type": "remote",
