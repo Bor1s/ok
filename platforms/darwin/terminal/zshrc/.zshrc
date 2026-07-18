@@ -111,9 +111,6 @@ if command -v ngrok &>/dev/null; then
   eval "$(ngrok completion)"
 fi
 
-# Zellij
-eval "$(zellij setup --generate-auto-start zsh)"
-
 # Starship
 eval "$(starship init zsh)"
 
