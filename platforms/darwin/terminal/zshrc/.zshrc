@@ -121,3 +121,13 @@ eval "$(starship init zsh)"
 #   print -Pn "\e]0;%~\a"
 # }
 eval "$(mise activate zsh)"
+
+# OpenCode extention
+export PATH="/Users/bbkboris/.local/bin:$PATH"
+
+# bun completions
+[ -s "/Users/bbkboris/.bun/_bun" ] && source "/Users/bbkboris/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
