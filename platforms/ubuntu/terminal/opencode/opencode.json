@@ -9,6 +9,7 @@
         "run",
         "-i",
         "--rm",
+        "--add-host=host.docker.internal:host-gateway",
         "-e",
         "EXPRESS_SERVER_URL=http://host.docker.internal:3000",
         "-e",
