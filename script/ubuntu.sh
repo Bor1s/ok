@@ -23,6 +23,7 @@ install_remote_script() {
   local shell=$1
   local url=$2
   local installer
+  shift 2
 
   installer=$(mktemp)
   if ! curl --proto '=https' --tlsv1.2 -fsSL "$url" -o "$installer" >>"$LOG_FILE" 2>&1; then
@@ -30,12 +31,39 @@ install_remote_script() {
     return 1
   fi
 
-  if ! "$shell" "$installer" >>"$LOG_FILE" 2>&1; then
+  if ! "$shell" "$installer" "$@" >>"$LOG_FILE" 2>&1; then
     rm -f "$installer"
     return 1
   fi
 
   rm -f "$installer"
+}
+
+install_herdr() {
+  local version="v0.6.2"
+  local asset
+  local binary
+
+  case "$(uname -m)" in
+  x86_64 | amd64) asset="herdr-linux-x86_64" ;;
+  aarch64 | arm64) asset="herdr-linux-aarch64" ;;
+  *)
+    echo "Unsupported architecture for Herdr: $(uname -m)" >&2
+    return 1
+    ;;
+  esac
+
+  binary=$(mktemp)
+  if ! curl --proto '=https' --tlsv1.2 -fsSL \
+    "https://github.com/ogulcancelik/herdr/releases/download/$version/$asset" \
+    -o "$binary" >>"$LOG_FILE" 2>&1; then
+    rm -f "$binary"
+    return 1
+  fi
+
+  mkdir -p "$HOME/.local/bin"
+  install -m 0755 "$binary" "$HOME/.local/bin/herdr"
+  rm -f "$binary"
 }
 
 install_fonts() {
@@ -127,9 +155,9 @@ check_and_install "starship" "sudo apt-get install -y starship"
 check_and_install "fzf" "sudo apt-get install -y fzf"
 check_and_install "nvim" "sudo apt-get install -y neovim"
 check_and_install "ngrok" "curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo \"deb https://ngrok-agent.s3.amazonaws.com buster main\" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt-get update && sudo apt-get install -y ngrok"
-check_and_install "bun" "install_remote_script bash https://bun.sh/install"
-check_and_install "herdr" "install_remote_script sh https://herdr.dev/install.sh"
-check_and_install "opencode" "install_remote_script bash https://opencode.ai/install"
+check_and_install "bun" "install_remote_script bash \"https://bun.sh/install\" bun-v1.3.14"
+check_and_install "herdr" "install_herdr"
+check_and_install "opencode" "bun install -g opencode-ai@1.18.3"
 check_and_install_oh_my_zsh
 check_and_install_rust
 
