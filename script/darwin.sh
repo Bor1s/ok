@@ -9,25 +9,6 @@ export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/.opencode/bin:$PATH"
 # Source functions
 source "$(dirname "${BASH_SOURCE[0]}")/functions/check_and_install.sh"
 
-install_remote_script() {
-  local shell=$1
-  local url=$2
-  local installer
-
-  installer=$(mktemp)
-  if ! curl --proto '=https' --tlsv1.2 -fsSL "$url" -o "$installer" >>"$LOG_FILE" 2>&1; then
-    rm -f "$installer"
-    return 1
-  fi
-
-  if ! "$shell" "$installer" >>"$LOG_FILE" 2>&1; then
-    rm -f "$installer"
-    return 1
-  fi
-
-  rm -f "$installer"
-}
-
 install_fonts() {
   brew install --cask font-cascadia-code >>"$LOG_FILE" 2>&1
   echo "Cascadia Code font...OK"
@@ -98,7 +79,7 @@ check_and_install "ngrok" "brew install ngrok/ngrok/ngrok"
 check_and_install "mise" "brew install mise"
 check_and_install "bun" "brew install bun"
 check_and_install "herdr" "brew install herdr"
-check_and_install "opencode" "install_remote_script bash https://opencode.ai/install"
+check_and_install "opencode" "brew install anomalyco/tap/opencode"
 check_and_install_oh_my_zsh
 check_and_install_rust
 
