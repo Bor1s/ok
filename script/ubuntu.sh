@@ -4,7 +4,7 @@ set -e
 
 PLATFORM="ubuntu"
 LOG_FILE="/tmp/ok-install.log"
-export PATH="$HOME/.local/bin:$HOME/.bun/bin:$HOME/.opencode/bin:$PATH"
+export PATH="$PATH:$HOME/.local/bin:$HOME/.bun/bin:$HOME/.opencode/bin"
 
 check_and_install() {
   local tool=$1
@@ -155,7 +155,7 @@ check_and_install "starship" "sudo apt-get install -y starship"
 check_and_install "fzf" "sudo apt-get install -y fzf"
 check_and_install "nvim" "sudo apt-get install -y neovim"
 check_and_install "ngrok" "curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null && echo \"deb https://ngrok-agent.s3.amazonaws.com buster main\" | sudo tee /etc/apt/sources.list.d/ngrok.list && sudo apt-get update && sudo apt-get install -y ngrok"
-check_and_install "bun" "install_remote_script bash \"https://bun.sh/install\" bun-v1.3.14"
+check_and_install "bun" "install_remote_script bash \"https://raw.githubusercontent.com/oven-sh/bun/bun-v1.3.14/src/cli/install.sh\" bun-v1.3.14"
 check_and_install "herdr" "install_herdr"
 check_and_install "opencode" "bun install -g opencode-ai@1.18.3"
 check_and_install_oh_my_zsh
