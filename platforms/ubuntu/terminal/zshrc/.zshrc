@@ -103,10 +103,8 @@ export LANG=en_US.UTF-8
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# Loading NVM
-export NVM_DIR="$HOME/.nvm"
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+# User-local binaries, including Herdr's curl installer.
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 
 # FZF configuration
 eval "$(fzf --zsh)"
@@ -116,11 +114,13 @@ if command -v ngrok &>/dev/null; then
   eval "$(ngrok completion)"
 fi
 
-# Zellij
-eval "$(zellij setup --generate-auto-start zsh)"
-
 # Starship
 eval "$(starship init zsh)"
+
+# Bun
+export BUN_INSTALL="$HOME/.bun"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Custom super minimal prompt
 # PROMPT=$'\uf0a9 '

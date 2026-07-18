@@ -122,12 +122,14 @@ eval "$(starship init zsh)"
 # }
 eval "$(mise activate zsh)"
 
-# OpenCode extention
-export PATH="/Users/bbkboris/.local/bin:$PATH"
+# User-local binaries, including Herdr's curl installer.
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 
 # bun completions
-[ -s "/Users/bbkboris/.bun/_bun" ] && source "/Users/bbkboris/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Export Github API token
