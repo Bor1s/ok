@@ -15,7 +15,7 @@ install_remote_script() {
   local installer
 
   installer=$(mktemp)
-  if ! curl -fsSL "$url" -o "$installer" >>"$LOG_FILE" 2>&1; then
+  if ! curl --proto '=https' --tlsv1.2 -fsSL "$url" -o "$installer" >>"$LOG_FILE" 2>&1; then
     rm -f "$installer"
     return 1
   fi

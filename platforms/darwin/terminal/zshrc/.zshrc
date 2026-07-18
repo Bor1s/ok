@@ -122,7 +122,7 @@ eval "$(starship init zsh)"
 # }
 eval "$(mise activate zsh)"
 
-# User-local binaries, including Herdr's curl installer.
+# User-local binaries, including OpenCode's installer.
 export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
 
 # bun completions
