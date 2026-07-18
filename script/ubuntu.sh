@@ -4,7 +4,7 @@ set -e
 
 PLATFORM="ubuntu"
 LOG_FILE="/tmp/ok-install.log"
-export PATH="$PATH:$HOME/.local/bin:$HOME/.bun/bin:$HOME/.opencode/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/.bun/bin"
 
 check_and_install() {
   local tool=$1

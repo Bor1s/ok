@@ -103,8 +103,8 @@ export LANG=en_US.UTF-8
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# User-local binaries, including Herdr's curl installer.
-export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
+# User-local binaries, including Herdr.
+export PATH="$HOME/.local/bin:$PATH"
 
 # FZF configuration
 eval "$(fzf --zsh)"

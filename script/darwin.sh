@@ -4,7 +4,7 @@ set -e
 
 PLATFORM="darwin"
 LOG_FILE="/tmp/ok-install.log"
-export PATH="$PATH:$HOME/.local/bin:$HOME/.bun/bin:$HOME/.opencode/bin"
+export PATH="$PATH:$HOME/.local/bin:$HOME/.bun/bin"
 
 # Source functions
 source "$(dirname "${BASH_SOURCE[0]}")/functions/check_and_install.sh"
