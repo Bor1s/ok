@@ -15,13 +15,14 @@ OK is designed to run on a fresh Mac OS or Ubuntu system and will install the fo
 - [brew](https://brew.sh/) (only on Mac OS)
 - [git](https://git-scm.com/)
 - [lazygit](https://github.com/jesseduffield/lazygit)
-- [wezterm](https://wezfurlong.org/wezterm/index.html)
-- [ghostty](https://ghostty.org/) (only MacOS at the moment)
+- [ghostty](https://ghostty.org/) (Mac OS and Ubuntu)
 - [zsh](https://www.zsh.org/)
 - [oh my zsh](https://ohmyz.sh/)
 - [fzf](https://github.com/junegunn/fzf)
 - [Rust](https://www.rust-lang.org/tools/install)
-- [zellij](https://zellij.dev/)
+- [Herdr](https://herdr.dev/), an agent multiplexer
+- [Bun](https://bun.sh/)
+- [OpenCode](https://opencode.ai/), an AI coding agent
 - [neovim](https://neovim.io/) with [lazyvim](https://www.lazyvim.org/) and some minimal plugins and themes that I use
 - [ngrok](https://ngrok.com/)
 - [Cascadia Code font](https://github.com/microsoft/cascadia-code)
@@ -38,7 +39,9 @@ Just open your default terminal and run this command:
 curl -fsSL https://raw.githubusercontent.com/Bor1s/ok/main/install.sh | bash
 ```
 
-When OK is finished you can open Wezterm with zsh and enjoy nice Zellij session with Neovim.
+When OK is finished you can open Ghostty with zsh, start Herdr with `herdr`, and run OpenCode with `opencode`.
+Herdr's configuration is copied to `~/.config/herdr/config.toml` on first setup.
+OpenCode configuration is copied to `~/.config/opencode` on first setup.
 
 ## Testing
 
